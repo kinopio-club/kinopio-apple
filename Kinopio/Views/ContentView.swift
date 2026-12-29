@@ -20,7 +20,7 @@ struct ContentView: View {
         } else if url.isKinopio {
             self.url = url
             Task {
-                try await Task.sleep(for: .seconds(0.1))
+                try? await Task.sleep(for: .seconds(0.1))
                 self.id = UUID()
             }
         } else {

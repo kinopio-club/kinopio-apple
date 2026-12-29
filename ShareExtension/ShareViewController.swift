@@ -32,7 +32,7 @@ class ShareViewController: UIViewController {
             for item in items {
                 guard let attachments = item.attachments else { continue }
                 
-                strings = try await attachments.concurrentMap({ itemProvider in
+                strings = (try? await attachments.concurrentMap({ itemProvider in
                     
                     var type = UTType.plainText
                     
@@ -49,7 +49,7 @@ class ShareViewController: UIViewController {
                     }
                     
                     return ""
-                })
+                })) ?? []
             }
             
             var text = ""

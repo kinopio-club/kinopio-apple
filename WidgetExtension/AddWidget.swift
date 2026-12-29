@@ -191,7 +191,7 @@ struct AddWidgetView : View {
   
   var body: some View {
     switch family {
-    case .systemSmall, .systemMedium, .systemLarge, .systemExtraLarge:
+    case .systemSmall, .systemMedium, .systemLarge, .systemExtraLarge, .systemExtraLargePortrait:
       HomeScreen()
     case .accessoryCircular:
       VStack(spacing: 0) {
